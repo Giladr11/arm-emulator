@@ -1,2 +1,2 @@
-# cpu-architecture-simulator
-A 32-bit CPU Simulator
+# cpu-architecture-emulator
+A 32-bit CPU Emulator
