@@ -1,0 +1,11 @@
+CC = gcc
+ROOT_SRC_DIR = src
+BUILD_DIR = build
+
+SOURCES = $(shell find $(ROOT_SRC_DIR) -type f -name "*.c")
+CPU_EMULATOR = $(BUILD_DIR)/cpu_emulator
+
+em: $(CPU_EMULATOR)
+
+$(CPU_EMULATOR): $(SOURCES)
+	$(CC) $^ -o $@
