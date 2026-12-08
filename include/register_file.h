@@ -2,7 +2,7 @@
 
 #include <stdint.h>
 
-#define GENERAL_PURPOSE_REGS_COUNT 8
+#define GENERAL_PURPOSE_REGS_COUNT 16 // 16 general purpose ARM registers.
 
 
 typedef enum {

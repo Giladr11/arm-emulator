@@ -2,7 +2,7 @@
     Purpose: CPU's Control Unit, manages cpu flow.
 */
 
-#include "../include/opcodes.h"
+#include "../include/isa.h"
 
 /* Opcodes handler */
 const opcode_handler_t opcode_handlers[256] = {
@@ -40,7 +40,7 @@ void decode_instruction(system_t* system, uint32_t instruction)
 }
 
 /* Execute phase*/
-void execute_opcode(system_t* system, opcode_t opcode)
+void execute_instruction(system_t* system, opcode_t opcode)
 {
 
 }
@@ -48,7 +48,7 @@ void execute_opcode(system_t* system, opcode_t opcode)
 /* One cpu instruction step.
    (Fetch -> Decode -> Execute)
 */
-void cpu_step(system_t* system,  opcode_t opcode)
+void cpu_cycle(system_t* system,  opcode_t opcode)
 {
     
 }

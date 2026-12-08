@@ -6,8 +6,8 @@
 
 
 typedef struct {
-    uint32_t pc;                 // Program counter.
-    uint32_t ir;                 // Instruction register.
+    uint32_t pc;                 // Program counter (hold address to next instruction).
+    uint32_t ir;                 // Instruction register (holds the fetched instruction from memory).
     uint32_t sp;                 // Stack pointer.
     uint32_t flag;               // current set flag.
     register_file_t registers;   // register file.
