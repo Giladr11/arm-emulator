@@ -1,8 +1,11 @@
 #pragma once
 
+#include <stdint.h>
+
 #define ARM_OPCODES_COUNT 16    // 15 possible opcodes for a 4-bit opcode. 
 
 typedef struct system_t system_t;
+typedef enum status_t status_t;
 
 /* Opcodes defenitions */
 typedef enum {
@@ -28,28 +31,6 @@ typedef enum {
     OP_NOP = 0x90
 } opcode_t;
 
-/* Opcode Logic declarations */
-void op_load(system_t* system, opcode_t opcode);
-void op_store(system_t* system, opcode_t opcode);
-void op_add(system_t* system, opcode_t opcode);
-void op_sub(system_t* system, opcode_t opcode);
-void op_mul(system_t* system, opcode_t opcode);
-void op_div(system_t* system, opcode_t opcode);
-void op_xor(system_t* system, opcode_t opcode);
-void op_or(system_t* system, opcode_t opcode);
-void op_and(system_t* system, opcode_t opcode);
-void op_shr(system_t* system, opcode_t opcode);
-void op_shl(system_t* system, opcode_t opcode);
-void op_jz(system_t* system, opcode_t opcode);
-void op_jnz(system_t* system, opcode_t opcode);
-void op_jmp(system_t* system, opcode_t opcode);
-void op_cmp(system_t* system, opcode_t opcode);
-void op_push(system_t* system, opcode_t opcode);
-void op_pop(system_t* system, opcode_t opcode);
-void op_hlt(system_t* system, opcode_t opcode);
-void op_mov(system_t* system, opcode_t opcode);
-void op_nop(system_t* system, opcode_t opcode);
-
 typedef struct {     
    uint8_t condition;            // Bits 31-28 (4 bits).
    uint8_t instruction_type;     // Bits 26-27 (2 bits).
@@ -60,6 +41,28 @@ typedef struct {
    uint8_t rd;                   // Bits 12-15 (4 bits) dst operand.
    uint16_t operand2;            // Bits 0-11 (12 bits) second operand.
 } arm_instruction_t;             // Fixed 32-Bits arm instruction size. 
+
+/* Opcode Logic declarations */
+void op_load(system_t* system, arm_instruction_t arm_instruction);
+void op_store(system_t* system, arm_instruction_t arm_instruction);
+void op_add(system_t* system, arm_instruction_t arm_instruction);
+void op_sub(system_t* system, arm_instruction_t arm_instruction);
+void op_mul(system_t* system, arm_instruction_t arm_instruction);
+void op_div(system_t* system, arm_instruction_t arm_instruction);
+void op_xor(system_t* system, arm_instruction_t arm_instruction);
+void op_or(system_t* system, arm_instruction_t arm_instruction);
+void op_and(system_t* system, arm_instruction_t arm_instruction);
+void op_shr(system_t* system, arm_instruction_t arm_instruction);
+void op_shl(system_t* system, arm_instruction_t arm_instruction);
+void op_jz(system_t* system, arm_instruction_t arm_instruction);
+void op_jnz(system_t* system, arm_instruction_t arm_instruction);
+void op_jmp(system_t* system, arm_instruction_t arm_instruction);
+void op_cmp(system_t* system, arm_instruction_t arm_instruction);
+void op_push(system_t* system, arm_instruction_t arm_instruction);
+void op_pop(system_t* system, arm_instruction_t arm_instruction);
+void op_hlt(system_t* system, arm_instruction_t arm_instruction);
+void op_mov(system_t* system, arm_instruction_t arm_instruction);
+void op_nop(system_t* system, arm_instruction_t arm_instruction);
 
 /* Opcodes handler type */
 typedef status_t (*opcode_handler_t)(system_t*, arm_instruction_t);

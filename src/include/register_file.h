@@ -5,7 +5,7 @@
 #define GENERAL_PURPOSE_REGS_COUNT 16   // 16 general purpose ARM registers.
 
 /*
- * R0  - Return value.
+ * R0  - Function Return value.
  * R13 - Stack pointer.
  * R14 - Return Address (Link register).
  * R15 - Program counter.
@@ -27,7 +27,7 @@ typedef enum {
     REG_SP,    
     REG_LR,    
     REG_PC     
-} register_id_t;
+} register_t;
 
 
 typedef uint32_t register_file_t[GENERAL_PURPOSE_REGS_COUNT];

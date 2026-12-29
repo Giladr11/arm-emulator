@@ -15,7 +15,6 @@ status_t initiate_cpu(system_t* system)
         Returns:
             The RAM loading result status.
     */
-
     instruction_cycle(system);
     return STATUS_SUCCESS;
 }
